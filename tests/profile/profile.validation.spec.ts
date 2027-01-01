@@ -5,8 +5,8 @@ import { test, expect } from '@playwright/test';
 // ============================================================
 
 const loginData = {
-  user: 'anuradha.learn@gmail.com',
-  password: 'Play@1234#$',
+  user: 'volek79429',
+  password: 'GitHubAnuradha@1997',
   baseUrl: 'https://qa-cart.com/',
 };
 
