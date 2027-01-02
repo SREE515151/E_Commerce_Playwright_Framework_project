@@ -1,18 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-test('has title', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
-
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/);
+test('understanding builtin fixtures', async ({ page,context,browser }) => {
+  console.log('Browser', browser.browserType().name());
+  console.log('Pages in context:',(await context.pages()).length);
+  console.log('Page URL:', page.url());
 });
+test('Request fixture -on browser',  async ({request})=>{
+  const response = await request.get(
+    'https://jsonplaceholder.typicode.com/posts'
+  )
+  console.log('Status', response.status())
+})
 
-test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
 
-  // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
-
-  // Expects page to have a heading with the name of Installation.
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
-});

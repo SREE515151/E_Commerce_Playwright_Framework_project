@@ -1,0 +1,14 @@
+[ 
+    {
+        "keyword": "organic",
+        "maxPrice": "$25"
+    },
+    {
+        "keyword": "fresh",
+        "maxPrice": "$35"
+    },
+    {
+        "keyword": "farm",
+        "maxPrice": "$30"
+    }
+]

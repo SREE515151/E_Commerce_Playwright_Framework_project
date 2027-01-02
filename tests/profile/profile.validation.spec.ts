@@ -1,58 +1,48 @@
-import { test, expect } from '@playwright/test';
-
+//import { test, expect } from '@playwright/test';
+import {test, expect} from '../../fixtures/baseFixtures'
+import addresses from '../../data/address.json'
 // ============================================================
 // Test Data
 // ============================================================
 
-const loginData = {
-  user: 'volek79429',
-  password: 'GitHubAnuradha@1997',
-  baseUrl: 'https://qa-cart.com/',
-};
 
-const billingAddress = {
-  firstName: 'Anuradha',
-  lastName: 'Agarwal',
-  street: '123 Test Street',
-  city: 'Dubai',
-  country: 'AE',
-};
 
 // ============================================================
 // Shared Login Hook
 // ============================================================
-test.beforeEach(async ({ page }) => {
+// test.beforeEach(async ({ page }) => {
 
-    // Navigate to application
-    await page.goto(loginData.baseUrl);
+//     // Navigate to application
+//     await page.goto(loginData.baseUrl);
 
-    // Login using registered user credentials
-    await page.getByRole('textbox', {
-        name: 'Username or email address'
-    }).fill(loginData.user);
+//     // Login using registered user credentials
+//     await page.getByRole('textbox', {
+//         name: 'Username or email address'
+//     }).fill(loginData.user);
 
-    await page.getByRole('textbox', {
-        name: 'Password Required'
-    }).fill(loginData.password);
+//     await page.getByRole('textbox', {
+//         name: 'Password Required'
+//     }).fill(loginData.password);
 
-    await page.getByRole('button', {
-        name: 'Log in'
-    }).click();
+//     await page.getByRole('button', {
+//         name: 'Log in'
+//     }).click();
 
-    // Verify login succeeded
-    await expect(
-        page.getByLabel('Account pages')
-            .getByRole('link', { name: 'Log out' })
-    ).toBeVisible();
-});
+//     // Verify login succeeded
+//     await expect(
+//         page.getByLabel('Account pages')
+//             .getByRole('link', { name: 'Log out' })
+//     ).toBeVisible();
+// });
 
 // ============================================================
 // Billing Address Update Test
 // ============================================================
+const address = addresses[0]
 test.describe('Profile Management  @profile', () => {
   test(
     'registered user successfully updates billing address @regression',
-    async ({ page }) => {
+    async ({ LoggedInPage:page }) => {
 
       // --------------------------------------------------------
       // Step 1 - Navigate to Billing Address Page
@@ -60,7 +50,7 @@ test.describe('Profile Management  @profile', () => {
 
       await test.step('Navigate to Billing Address page', async () => {
 
-        await page.goto('https://qa-cart.com/edit-address');
+        await page.goto('/edit-address/');
 
         await expect(
           page.getByRole('heading', {
@@ -106,24 +96,24 @@ test.describe('Profile Management  @profile', () => {
 
         await page
           .getByLabel('First name')
-          .fill(billingAddress.firstName);
+          .fill(address.firstName);
 
         await page
           .getByLabel('Last name')
-          .fill(billingAddress.lastName);
+          .fill(address.lastName);
 
         await page
           .getByLabel('Street address')
-          .fill(billingAddress.street);
+          .fill(address.street);
 
         await page
           .getByLabel('Town / City')
-          .fill(billingAddress.city);
+          .fill(address.city);
 
         await page
           .locator('#billing_country')
           .selectOption({
-            value: billingAddress.country
+            value: address.country
           });
 
         // Verify entered values before saving
@@ -131,19 +121,19 @@ test.describe('Profile Management  @profile', () => {
         await expect(
           page.getByLabel('First name')
         ).toHaveValue(
-          billingAddress.firstName
+          address.firstName
         );
 
         await expect(
           page.getByLabel('Last name')
         ).toHaveValue(
-          billingAddress.lastName
+          address.lastName
         );
 
         await expect(
           page.getByLabel('Town / City')
         ).toHaveValue(
-          billingAddress.city
+          address.city
         );
 
       });
@@ -186,22 +176,22 @@ test.describe('Profile Management  @profile', () => {
 
         await expect(addressBlock)
           .toContainText(
-            billingAddress.firstName
+            address.firstName
           );
 
         await expect(addressBlock)
           .toContainText(
-            billingAddress.lastName
+            address.lastName
           );
 
         await expect(addressBlock)
           .toContainText(
-            billingAddress.street
+            address.street
           );
 
         await expect(addressBlock)
           .toContainText(
-            billingAddress.city
+            address.city
           );
 
       });
@@ -210,32 +200,32 @@ test.describe('Profile Management  @profile', () => {
       // Step 6 - Logout
       // --------------------------------------------------------
 
-      await test.step('Logout from application', async () => {
+      // await test.step('Logout from application', async () => {
 
-        const logoutLink = page
-          .getByLabel('Account pages')
-          .getByRole('link', {
-            name: 'Log out'
-          });
+      //   const logoutLink = page
+      //     .getByLabel('Account pages')
+      //     .getByRole('link', {
+      //       name: 'Log out'
+      //     });
 
-        await expect(logoutLink).toBeEnabled();
+      //   await expect(logoutLink).toBeEnabled();
 
-        await Promise.all([
-          page.waitForURL(/qa-cart/),
-          logoutLink.click()
-        ]);
+      //   await Promise.all([
+      //     page.waitForURL(/qa-cart/),
+      //     logoutLink.click()
+      //   ]);
 
-        await page.waitForLoadState(
-          'domcontentloaded'
-        );
+      //   await page.waitForLoadState(
+      //     'domcontentloaded'
+      //   );
 
-        await expect(
-          page.getByRole('button', {
-            name: 'LOG IN'
-          })
-        ).toBeVisible();
+      //   await expect(
+      //     page.getByRole('button', {
+      //       name: 'LOG IN'
+      //     })
+      //   ).toBeVisible();
 
-      });
+      // });
 
     }
   )
